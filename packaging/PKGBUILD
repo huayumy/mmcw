@@ -1,0 +1,32 @@
+# Maintainer: mmcw contributors
+pkgname=mmcw
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='A Cargo-like project manager for C and C++'
+arch=('x86_64')
+license=('MIT')
+depends=('glibc')
+makedepends=('gcc' 'make')
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('7f3ec1a772754cf86c9353f63787f75150cef1494f2c49166bd3f77518ac011d')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    make -j"$(nproc)" \
+        CFLAGS="${CFLAGS:--O2} -std=c17 -Wall -Wextra -Wpedantic"
+}
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    make test \
+        CFLAGS="${CFLAGS:--O2} -std=c17 -Wall -Wextra -Wpedantic"
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    make DESTDIR="$pkgdir" PREFIX=/usr install
+}

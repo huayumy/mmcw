@@ -1,0 +1,45 @@
+mmcw for macOS (Universal: Intel + Apple Silicon)
+=================================================
+
+Requirements
+------------
+- macOS 11 or newer
+- Xcode Command Line Tools for cc/c++:
+    xcode-select --install
+- Git is optional.
+
+Install
+-------
+Extract the tarball and run:
+
+    ./install-macos.sh
+
+This installs to ~/.local by default:
+    ~/.local/bin/mmcw
+    ~/.local/share/man/man1/mmcw.1
+    ~/.local/share/doc/mmcw/README.md
+
+If ~/.local/bin is not on PATH, add:
+
+    export PATH="$HOME/.local/bin:$PATH"
+
+To install system-wide:
+
+    sudo PREFIX=/usr/local ./install-macos.sh
+
+The binary is unsigned when downloaded. The install script performs an
+ad-hoc signature with:
+
+    codesign --force --sign - ~/.local/bin/mmcw
+
+Apple Silicon requires at least an ad-hoc signature. For distribution,
+replace it with a Developer ID signature and notarize the archive.
+
+Usage
+-----
+    mmcw new hello
+    cd hello
+    mmcw run
+    mmcw run -- Alice
+    mmcw build --release
+    mmcw clean

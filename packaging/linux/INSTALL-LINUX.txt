@@ -1,0 +1,40 @@
+mmcw for Linux x86_64
+=====================
+
+Requirements
+------------
+- glibc based x86_64 Linux
+- GCC/Clang (cc/c++) and Make for building generated projects
+- Git is optional
+
+Install
+-------
+Extract the tarball and run:
+
+    ./install-linux.sh
+
+Default install location:
+
+    ~/.local/bin/mmcw
+    ~/.local/share/man/man1/mmcw.1
+    ~/.local/share/doc/mmcw/README.md
+
+If ~/.local/bin is not on PATH:
+
+    export PATH="$HOME/.local/bin:$PATH"
+
+System-wide install:
+
+    sudo PREFIX=/usr/local ./install-linux.sh
+
+For Arch Linux, prefer the pacman package:
+    sudo pacman -U mmcw-0.1.0-1-x86_64.pkg.tar.zst
+
+Usage
+-----
+    mmcw new hello
+    cd hello
+    mmcw run
+    mmcw run -- Alice
+    mmcw build --release
+    mmcw clean

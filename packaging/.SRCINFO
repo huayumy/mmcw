@@ -1,0 +1,14 @@
+pkgbase = mmcw
+	pkgdesc = A Cargo-like project manager for C and C++
+	pkgver = 0.1.0
+	pkgrel = 1
+	arch = x86_64
+	license = MIT
+	makedepends = gcc
+	makedepends = make
+	depends = glibc
+	options = !debug
+	source = mmcw-0.1.0.tar.gz
+	sha256sums = 7f3ec1a772754cf86c9353f63787f75150cef1494f2c49166bd3f77518ac011d
+
+pkgname = mmcw

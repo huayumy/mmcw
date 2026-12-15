@@ -1,0 +1,48 @@
+mmcw for Windows x86_64
+=======================
+
+Requirements
+------------
+- Windows 10 or newer (64-bit)
+- A C/C++ compiler on PATH for `mmcw run`:
+  * MSYS2 MinGW-w64: install mingw-w64-x86_64-gcc, then add
+    C:\msys64\mingw64\bin to PATH
+  * or w64devkit (https://github.com/skeeto/w64devkit), and add its
+    bin directory to PATH
+- Git is optional; `mmcw new` will otherwise skip `git init`.
+
+Install
+-------
+1. Extract this ZIP anywhere.
+2. Double-click `install-windows.cmd`.
+   Or run PowerShell manually:
+
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1
+
+   The default install location is:
+     %LOCALAPPDATA%\Programs\mmcw
+3. Open a new terminal and check:
+
+   mmcw version
+
+The binary is not code-signed. Windows SmartScreen may show a warning;
+choose "More info" then "Run anyway" if you trust the file. For
+distribution, sign mmcw.exe with your own Authenticode certificate.
+
+Usage
+-----
+   mmcw new hello
+   cd hello
+   mmcw run
+   mmcw run -- Alice
+   mmcw build --release
+   mmcw clean
+
+The generated Makefile also works with w64devkit make:
+
+   make
+   make run
+
+Uninstall
+---------
+Delete the install directory and remove it from your user PATH.
